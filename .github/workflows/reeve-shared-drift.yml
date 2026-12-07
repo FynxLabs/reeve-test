@@ -15,4 +15,4 @@ jobs:
     with:
       mode: drift
       root: tf
-      opentofu_version: "1.12.6"
+      opentofu_version: "1.13.11"

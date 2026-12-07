@@ -30,7 +30,7 @@ mise run e2e
 ```
 
 This builds `../reeve` with Reeve's own toolchain, then runs the harness with the race detector.
-The task selects Pulumi 3.262.0, Terraform 1.16.2, and OpenTofu 1.12.6. The fixture programs use built-in or component resources, so they need no cloud provider download.
+The task selects Pulumi 3.279.0, Terraform 1.17.3, and OpenTofu 1.13.11. The fixture programs use built-in or component resources, so they need no cloud provider download.
 
 Expect the selected scenarios to pass and report their output directories. The live and guided GitHub drivers are skipped unless explicitly enabled by their workflows.
 Missing executables, unexpected API calls, failed assertions, or timeouts make the local run fail.

@@ -47,9 +47,9 @@ jobs:
           mise_toml: |
             [tools]
             go = "1.26.6"
-            opentofu = "1.12.6"
-            pulumi = "3.262.0"
-            terraform = "1.16.2"
+            opentofu = "1.13.11"
+            pulumi = "3.279.0"
+            terraform = "1.17.3"
             minio = "2025.10.15.17.29.55"
             "github:fsouza/fake-gcs-server" = "1.56.1"
 

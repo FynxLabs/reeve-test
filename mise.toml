@@ -39,22 +39,22 @@ description = "Build the sibling Reeve checkout with its own pinned Go toolchain
 
 [tasks.e2e]
 depends = ["e2e:build"]
-tools = { opentofu = "1.12.6", pulumi = "3.262.0", terraform = "1.16.2" }
+tools = { opentofu = "1.13.11", pulumi = "3.279.0", terraform = "1.17.3" }
 run = "go test -race -tags=e2e -count=1 -v ./e2e -args"
 description = "Run disposable CLI E2E scenarios without GitHub or cloud credentials"
 
 [tasks."e2e:run"]
-tools = { opentofu = "1.12.6", pulumi = "3.262.0", terraform = "1.16.2" }
+tools = { opentofu = "1.13.11", pulumi = "3.279.0", terraform = "1.17.3" }
 run = "go test -race -tags=e2e -count=1 -v ./e2e -args"
 description = "Run E2E against an existing binary; accepts --reeve and --report-dir"
 
 [tasks."cloud:fmt"]
-tools = { opentofu = "1.12.6" }
+tools = { opentofu = "1.13.11" }
 run = "tofu fmt -recursive e2e/bootstrap"
 description = "Format the disposable AWS and GCP contract infrastructure"
 
 [tasks."cloud:validate"]
-tools = { opentofu = "1.12.6" }
+tools = { opentofu = "1.13.11" }
 run = """
 set -eu
 for root in e2e/bootstrap/aws e2e/bootstrap/gcp; do
@@ -66,7 +66,7 @@ bash -n e2e/bootstrap/configure-github.sh
 description = "Initialize and validate the disposable cloud contract infrastructure"
 
 [tasks."cloud:apply:aws"]
-tools = { opentofu = "1.12.6" }
+tools = { opentofu = "1.13.11" }
 run = """
 set -eu
 : "${E2E_AWS_REGION:?set E2E_AWS_REGION}"
@@ -80,7 +80,7 @@ bash e2e/bootstrap/configure-github.sh aws "${E2E_GITHUB_REPOSITORY:-reeveops/re
 description = "Create the disposable AWS contract resources and configure GitHub variables"
 
 [tasks."cloud:apply:gcp"]
-tools = { opentofu = "1.12.6" }
+tools = { opentofu = "1.13.11" }
 run = """
 set -eu
 : "${E2E_GCP_PROJECT_ID:?set E2E_GCP_PROJECT_ID}"
@@ -94,7 +94,7 @@ bash e2e/bootstrap/configure-github.sh gcp "${E2E_GITHUB_REPOSITORY:-reeveops/re
 description = "Create the disposable GCP contract resources and configure GitHub variables"
 
 [tasks."cloud:configure"]
-tools = { opentofu = "1.12.6" }
+tools = { opentofu = "1.13.11" }
 run = "bash e2e/bootstrap/configure-github.sh \"${E2E_CLOUD_BACKEND:-all}\" \"${E2E_GITHUB_REPOSITORY:-reeveops/reeve-test}\""
 description = "Refresh GitHub variables from existing AWS/GCP bootstrap outputs"
 

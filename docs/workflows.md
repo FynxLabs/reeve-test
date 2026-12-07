@@ -48,7 +48,7 @@ Local emulator tests deliberately detect conditional-delete limitations; real S3
 ## Versions and results
 
 The workflows currently pin Reeve candidate `d31c814640689c2f2e1b0d02d2bc11a80a94faab`.
-They use reviewed commit pins for actions. The local and guided engine versions are Pulumi 3.262.0, Terraform 1.16.2, and OpenTofu 1.12.6; the live workflow uses OpenTofu.
+They use reviewed commit pins for actions. The local and guided engine versions are Pulumi 3.279.0, Terraform 1.17.3, and OpenTofu 1.13.11; the live workflow uses OpenTofu.
 
 The top-level mise tools for manual demos track `latest`, while the E2E tasks select their engine versions explicitly.
 A local `mise run e2e` builds your sibling Reeve checkout, which may differ from CI's candidate.

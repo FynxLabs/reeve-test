@@ -90,9 +90,9 @@ jobs:
           mise_toml: |
             [tools]
             go = "1.26.6"
-            ${{ inputs.engine == 'opentofu' && 'opentofu = "1.12.6"' || '' }}
-            ${{ inputs.engine == 'terraform' && 'terraform = "1.16.2"' || '' }}
-            ${{ inputs.engine == 'pulumi' && 'pulumi = "3.262.0"' || '' }}
+            ${{ inputs.engine == 'opentofu' && 'opentofu = "1.13.11"' || '' }}
+            ${{ inputs.engine == 'terraform' && 'terraform = "1.17.3"' || '' }}
+            ${{ inputs.engine == 'pulumi' && 'pulumi = "3.279.0"' || '' }}
 
       - name: Build trusted Reeve and playground controller
         run: |
