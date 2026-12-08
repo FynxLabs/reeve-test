@@ -40,7 +40,7 @@ jobs:
           mise_toml: |
             [tools]
             go = "1.26.6"
-            opentofu = "1.12.6"
+            opentofu = "1.13.11"
 
       - name: Build Reeve and Go harness before minting tokens
         run: |
